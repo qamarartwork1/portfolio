@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Qamar — Graphic Designer · Brand Identity, Print &amp; Packaging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700;8..60,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e8; --card:#fffdf8; --ink:#23201b; --muted:#6f665a;
+    --gold:#9a7434; --gold-soft:#c8a86a; --line:#e3d7c2; --dark:#2b2721;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 26px}
+  a{color:inherit;text-decoration:none}
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .nav-brand{display:flex;align-items:center;gap:10px;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+  .nav-brand img{height:28px;width:auto;object-fit:contain}
+  .nav-links{display:flex;gap:22px;font-family:Inter,Arial,sans-serif;font-size:12.5px;letter-spacing:.6px;color:var(--muted)}
+  .nav-links a:hover{color:var(--gold)}
+  /* ---------- Hero ---------- */
+  header.hero{padding:64px 0 42px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+  .hero-sig{width:250px;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:700;letter-spacing:.4px;line-height:1.15}
+  .hero .role{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin:14px 0 16px}
+  .hero p.lead{font-size:15.5px;color:#3d382f;max-width:560px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-family:Inter,Arial,sans-serif;font-size:12.5px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;color:#4a4438}
+  .chip b{color:var(--gold);font-weight:600}
+  .hero-art{position:relative;height:300px}
+  .swatch{position:absolute;border-radius:14px;box-shadow:0 14px 30px rgba(60,45,20,.14)}
+  .sw1{width:62%;height:62%;left:0;top:0;background:linear-gradient(135deg,#b08d4f,#3a3633)}
+  .sw2{width:52%;height:52%;right:0;top:26%;background:linear-gradient(135deg,#1f3a5f,#e8742b)}
+  .sw3{width:46%;height:38%;left:14%;bottom:0;background:linear-gradient(135deg,#2a9d8f,#e9c46a)}
+  .swatch span{position:absolute;left:14px;bottom:10px;font-family:Inter,Arial,sans-serif;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  /* ---------- Sections ---------- */
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  .sec-label{font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .sec-title{font-size:25px;font-weight:700;margin-bottom:22px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .about p{font-size:15px;color:#3d382f;margin-bottom:12px}
+  .facts{font-family:Inter,Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .facts div{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .facts b{color:var(--ink);font-weight:600;display:inline-block;min-width:120px}
+  /* ---------- Experience ---------- */
+  .exp-row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .exp-row:last-child{border-bottom:none}
+  .exp-year{font-family:Inter,Arial,sans-serif;font-size:12.5px;color:var(--gold);font-weight:600;letter-spacing:.5px;padding-top:2px}
+  .exp-row h3{font-size:16px;font-weight:700}
+  .exp-row h3 span{color:var(--muted);font-weight:500}
+  .exp-row p{font-size:14px;color:#4a4438;margin-top:4px}
+  /* ---------- Work ---------- */
+  .group-title{font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin:26px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(60,45,20,.13)}
+  .cover{height:170px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cover.img{padding:0}
+  .cover.img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover.img a{display:block;width:100%;height:100%}
+  .cover.grad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
+  .cover.grad .glyph{font-family:"Source Serif 4",serif;font-size:52px;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 6px 18px rgba(0,0,0,.25);z-index:1}
+  .cover.grad .num{position:absolute;top:10px;left:13px;font-family:Inter,Arial,sans-serif;font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.85);z-index:1}
+  .card-body{padding:15px 16px 14px}
+  .card-body h3{font-size:15.5px;font-weight:700}
+  .tags{font-family:Inter,Arial,sans-serif;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold);margin:5px 0 8px}
+  .card-body p{font-size:13px;color:#4a4438}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 16px 14px}
+  .thumbs a{display:block;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+  .thumbs img{width:100%;height:52px;object-fit:cover;display:block}
+  /* ---------- Compact case list ---------- */
+  .case-list{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 30px}
+  .case-list .case{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .case-list b{font-size:14px}
+  .case-list .tags{margin:3px 0 0}
+  /* ---------- Skills ---------- */
+  .skill-list{list-style:none}
+  .skill-list li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .skill-list b{font-weight:700}
+  .tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+  .tool{font-family:Inter,Arial,sans-serif;font-size:12.5px;background:var(--dark);color:#f3ead8;border-radius:8px;padding:7px 13px}
+  .train{list-style:none;font-family:Inter,Arial,sans-serif;font-size:13px}
+  .train li{padding:8px 0;border-bottom:1px dashed var(--line);color:#4a4438}
+  .train b{color:var(--ink)}
+  .certs{margin-top:14px;display:grid;gap:9px}
+  .cert-title{font-family:Inter,Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .cert{display:block;font-family:Inter,Arial,sans-serif;font-size:12.5px;color:var(--gold);font-weight:600;text-decoration:none;background:#f6efe0;border:1px solid var(--line);border-radius:9px;padding:10px 13px;line-height:1.5}
+  .cert b{font-weight:700;font-size:12.5px;color:var(--ink)}
+  .cert small{display:block;font-weight:400;color:#4a4438;margin-top:2px}
+  .cert-links{display:block;margin-top:5px;font-size:11.5px}
+  .cert-links a{color:var(--gold);font-weight:600;text-decoration:underline}
+  .cert:hover{background:#efe5cf}
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+  .contact-grid h2{font-size:26px;font-weight:700;margin-bottom:12px}
+  .contact-links{font-family:Inter,Arial,sans-serif;font-size:13.5px;display:grid;gap:10px}
+  .contact-links a{color:var(--gold);font-weight:600}
+  footer{padding:26px 0 40px;font-family:Inter,Arial,sans-serif;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+  .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:860px){
+    .hero-grid,.two-col,.contact-grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero-art{display:none}
+    .exp-row{grid-template-columns:1fr;gap:4px}
+  }
+  @media(max-width:560px){.grid,.case-list{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="nav-brand"><img src="assets/work/signature.png" alt="Ahmed Qamar signature"> Qamar Art Work</div>
+    <div class="nav-links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <img class="hero-sig" src="assets/work/signature.png" alt="Ahmed Qamar signature">
+      <h1>Ahmed Qamar</h1>
+      <div class="role">Graphic Designer · Brand Identity, Print &amp; Packaging</div>
+      <p class="lead">I take a brand from the mark and the type system through press-ready artwork to the website or app it lives in — identity, packaging, illustration, tech packs and digital products, built under Qamar Art Work in Alexandria, Egypt.</p>
+      <div class="chips">
+        <span class="chip"><b>Focus</b>&nbsp; Identity · Print · Packaging</span>
+        <span class="chip"><b>Also</b>&nbsp; Tech Packs · Apps · Motion</span>
+        <span class="chip"><b>Based in</b>&nbsp; Alexandria, Egypt</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="swatch sw1"><span>Identity Systems</span></div>
+      <div class="swatch sw2"><span>Livery &amp; Packaging</span></div>
+      <div class="swatch sw3"><span>Digital Products</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">Profile</div>
+    <h2 class="sec-title">Design that goes from sketch to production</h2>
+    <div class="two-col about">
+      <div>
+        <p>Graphic designer working across brand identity, print and packaging, illustration, and the digital products a brand runs on. My practice covers the full chain: logo and type system, colour and usage rules, artwork prepared for press and manufacture, then the website or app the brand lives in.</p>
+        <p>Alongside client commissions I ship my own products — a prepress tool, a fishing platform, an interactive alphabet book and a workshop app — which keeps the work grounded in real constraints: bleed, CMYK, measurements, assembly and launch.</p>
+      </div>
+      <div class="facts">
+        <div><b>Studio</b> Qamar Art Work, Alexandria</div>
+        <div><b>Founded</b> 2020 — present</div>
+        <div><b>Co-founder</b> ONYR clothing label, 2024 — present</div>
+        <div><b>Languages</b> Arabic (native) · English (B1+)</div>
+        <div><b>Tools</b> Ps · Ai · Ae · Pr · Figma · CapCut</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">Experience</div>
+    <h2 class="sec-title">Where the practice comes from</h2>
+    <div class="exp-row">
+      <div class="exp-year">2020 — Present</div>
+      <div><h3>Founder <span>· Qamar Art Work</span></h3><p>Identity, packaging and print for clients; press-ready artwork; studio products including Bahr, the Qamar Workshop app, Q-Branden and the alphabet book.</p></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-year">2024 — Present</div>
+      <div><h3>Co-founder <span>· ONYR Clothing Label</span></h3><p>Identity, posters and the CUT SYSTEM design language, carried through to manufacturing tech packs.</p></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-year">2019 — 2020</div>
+      <div><h3>Freelance Designer <span>· Commissions</span></h3><p>Design and artwork commissions for clients and local brands.</p></div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-year">2014 — 2019</div>
+      <div><h3>Filming &amp; Directing <span>· Camera &amp; Production</span></h3><p>Camera, production and post-production work feeding today's motion and short-form practice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-label">Selected Work</div>
+    <h2 class="sec-title">Projects &amp; delivered systems</h2>
+
+    <div class="group-title">Brand Identities &amp; Visual Systems</div>
+    <div class="grid">
+      <article class="card">
+        <a class="cover img" href="assets/work/abu-jammal-board.jpg" target="_blank"><img src="assets/work/abu-jammal-board.jpg" alt="Abu Jammal identity board"></a>
+        <div class="card-body"><h3>Abu Jammal</h3><div class="tags">Identity · Pattern System · Textile &amp; Packaging</div><p>Furniture brand on an Arabic wordmark drawn from a sofa profile; full pattern system (matte gold / charcoal) across upholstery textile and packaging.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/abu-jammal-sketch.jpg" target="_blank"><img src="assets/work/abu-jammal-sketch.jpg" alt="Logo concept sketch sheet"></a>
+          <a href="assets/work/abu-jammal-logo.jpg" target="_blank"><img src="assets/work/abu-jammal-logo.jpg" alt="Monochrome logo mark"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/kebda-brandbook.jpg" target="_blank"><img src="assets/work/kebda-brandbook.jpg" alt="Kebda 20-page brand book"></a>
+        <div class="card-body"><h3>Kebda — حبة كبدة</h3><div class="tags">Identity · 20-Page Brand Book</div><p>Complete restaurant brand book: logo, clear space, variations, palette, typography, pattern, icons, packaging, storefront, uniform, social, vehicle and outdoor signage.</p></div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/azzally-board.jpg" target="_blank"><img src="assets/work/azzally-board.jpg" alt="Azzally logistics identity board"></a>
+        <div class="card-body"><h3>Azzally — عزالي</h3><div class="tags">Identity · Livery · Packaging · Workwear · App Icon</div><p>Logistics identity: box-and-pin mark, navy and orange system applied to trailer livery, cartons, hi-vis vest and polo, business cards and the app icon.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/azzally-logo.jpg" target="_blank"><img src="assets/work/azzally-logo.jpg" alt="Primary logo"></a>
+          <a href="assets/work/azzally-vest-model.jpg" target="_blank"><img src="assets/work/azzally-vest-model.jpg" alt="Hi-vis vest on model"></a>
+          <a href="assets/work/azzally-vest-flat.jpg" target="_blank"><img src="assets/work/azzally-vest-flat.jpg" alt="Vest flat front and back"></a>
+          <a href="assets/work/azzally-icon.jpg" target="_blank"><img src="assets/work/azzally-icon.jpg" alt="App icon mark"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/beshry-eagle-mark.jpg" target="_blank"><img src="assets/work/beshry-eagle-mark.jpg" alt="Beshry Market golden eagle mark"></a>
+        <div class="card-body"><h3>Beshry Market — بشري ماركت</h3><div class="tags">Identity · Campaign Posters · App · Print</div><p>Supermarket identity built on a golden eagle mark and navy/gold system: opening campaign posters, offers and coffee-stamp promo, QR-driven ordering app and print collateral.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/beshry-opening-poster.jpg" target="_blank"><img src="assets/work/beshry-opening-poster.jpg" alt="Opening poster"></a>
+          <a href="assets/work/beshry-coffee-promo.jpg" target="_blank"><img src="assets/work/beshry-coffee-promo.jpg" alt="Coffee card promo"></a>
+          <a href="assets/work/beshry-poster-qr.jpg" target="_blank"><img src="assets/work/beshry-poster-qr.jpg" alt="Poster with app QR"></a>
+          <a href="assets/work/beshry-app-qr.jpg" target="_blank"><img src="assets/work/beshry-app-qr.jpg" alt="App QR poster"></a>
+          <a href="assets/work/beshry-24h-poster.jpg" target="_blank"><img src="assets/work/beshry-24h-poster.jpg" alt="24-hour service poster"></a>
+          <a href="assets/work/beshry-logo-poster.jpg" target="_blank"><img src="assets/work/beshry-logo-poster.jpg" alt="Logo and contacts poster"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/into-visuals-sheet.jpg" target="_blank"><img src="assets/work/into-visuals-sheet.jpg" alt="INTO-VISUALS logo concept sheet"></a>
+        <div class="card-body"><h3>INTO-VISUALS</h3><div class="tags">Identity Concept · Grid · Variations</div><p>Data-and-analytics logo concept: exploration, core idea, construction on a 4×4 grid, clear space and icon variants.</p></div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/salt-logo-scene.jpg" target="_blank"><img src="assets/work/salt-logo-scene.jpg" alt="Salt & Lemon seafood identity"></a>
+        <div class="card-body"><h3>Salt &amp; Lemon — ملح وليمون</h3><div class="tags">Concept Identity · Mascot · Logo System</div><p>Self-initiated seafood-restaurant identity: fish-lemon mark, bilingual wordmark, mascot illustrations, palette and brand assets for TV, desktop and phone layouts.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/salt-logo-main.jpg" target="_blank"><img src="assets/work/salt-logo-main.jpg" alt="Primary logo"></a>
+          <a href="assets/work/salt-fish-mark.jpg" target="_blank"><img src="assets/work/salt-fish-mark.jpg" alt="Fish mark"></a>
+          <a href="assets/work/salt-logo-variants.jpg" target="_blank"><img src="assets/work/salt-logo-variants.jpg" alt="Logo variants"></a>
+          <a href="assets/work/salt-fish-plate.jpg" target="_blank"><img src="assets/work/salt-fish-plate.jpg" alt="Food scene with logo"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/kitatna-wash-poster.jpg" target="_blank"><img src="assets/work/kitatna-wash-poster.jpg" alt="Kitatna car wash poster"></a>
+        <div class="card-body"><h3>Kitatna Car Wash</h3><div class="tags">Poster · Social Campaign · Arabic Lettering</div><p>Vertical launch poster for a car-wash service: bold Arabic headline, service icons, QR contact and location block built around the blue water theme.</p></div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/purex-pro-grid.jpg" target="_blank"><img src="assets/work/purex-pro-grid.jpg" alt="Purex Pro lifestyle campaign grid"></a>
+        <div class="card-body"><h3>Purex Pro</h3><div class="tags">Concept Campaign · Lifestyle Grid</div><p>Six-frame lifestyle campaign for a baby-care cleaner: home scenarios, product rendering, mother-and-baby moments and a calm gold-and-white lockup.</p></div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/qamar-auto-scene.jpg" target="_blank"><img src="assets/work/qamar-auto-scene.jpg" alt="Qamar Auto Service identity scene"></a>
+        <div class="card-body"><h3>Qamar Auto Service — ورشة قمر</h3><div class="tags">Identity · Mascot · Business Card · App Screens</div><p>Garage identity: gear-and-wordmark logo, 3D mechanic mascot, QR business cards, plus the workshop app: fault-code chat in Arabic, OBD status and an interactive engine simulator.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/qamar-auto-logo.jpg" target="_blank"><img src="assets/work/qamar-auto-logo.jpg" alt="Primary logo"></a>
+          <a href="assets/work/qamar-auto-character.jpg" target="_blank"><img src="assets/work/qamar-auto-character.jpg" alt="Mascot character"></a>
+          <a href="assets/work/qamar-auto-cards.jpg" target="_blank"><img src="assets/work/qamar-auto-cards.jpg" alt="Business cards with QR"></a>
+          <a href="assets/work/qamar-app-home.jpg" target="_blank"><img src="assets/work/qamar-app-home.jpg" alt="App home screen"></a>
+          <a href="assets/work/qamar-app-chat.jpg" target="_blank"><img src="assets/work/qamar-app-chat.jpg" alt="Fault-code chat screen"></a>
+          <a href="assets/work/qamar-app-engine.jpg" target="_blank"><img src="assets/work/qamar-app-engine.jpg" alt="Engine simulator screen"></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="group-title">Apparel Design · ONYR Tech Packs &amp; Campaign</div>
+    <div class="grid">
+      <article class="card">
+        <a class="cover img" href="assets/work/onyr-cap-techpack.jpg" target="_blank"><img src="assets/work/onyr-cap-techpack.jpg" alt="ONYR cap tech pack sheet"></a>
+        <div class="card-body"><h3>ONYR — Tech Packs &amp; Products</h3><div class="tags">Identity · Tech Packs · Pattern · Manufacturing</div><p>Label carried from identity to manufacture: cap tech pack with panels, embroidery, hardware and cost sheet; vest, tank, shorts and winter-pack patterns with measurements, materials and seam allowances.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/onyr-chest-diagram.jpg" target="_blank"><img src="assets/work/onyr-chest-diagram.jpg" alt="Chest-piece assembly diagram"></a>
+          <a href="assets/work/onyr-tank-spec.jpg" target="_blank"><img src="assets/work/onyr-tank-spec.jpg" alt="Tank top spec sheet"></a>
+          <a href="assets/work/onyr-shorts-pattern.jpg" target="_blank"><img src="assets/work/onyr-shorts-pattern.jpg" alt="Shorts pattern layout"></a>
+          <a href="assets/work/onyr-vest-flat.jpg" target="_blank"><img src="assets/work/onyr-vest-flat.jpg" alt="Patchwork vest flat"></a>
+          <a href="assets/work/onyr-shorts-flat.jpg" target="_blank"><img src="assets/work/onyr-shorts-flat.jpg" alt="Shorts flat product"></a>
+          <a href="assets/work/onyr-winter-pack.jpg" target="_blank"><img src="assets/work/onyr-winter-pack.jpg" alt="Winter pack flat lay"></a>
+          <a href="assets/work/onyr-drop001-techpack.jpg" target="_blank"><img src="assets/work/onyr-drop001-techpack.jpg" alt="Drop 001 full tech pack"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/onyr-tee-fire.jpg" target="_blank"><img src="assets/work/onyr-tee-fire.jpg" alt="ONYR campaign hero"></a>
+        <div class="card-body"><h3>ONYR — Campaign &amp; Visual System</h3><div class="tags">Campaign · Posters · Lookbook · Social Visuals</div><p>CUT SYSTEM campaign: tees and fits lookbook, limited-edition sale posters with QR, alley and rooftop scenes, shorts on model and flat-lay product storytelling across social formats.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/onyr-tee-white.jpg" target="_blank"><img src="assets/work/onyr-tee-white.jpg" alt="White tee on model"></a>
+          <a href="assets/work/onyr-tee-black.jpg" target="_blank"><img src="assets/work/onyr-tee-black.jpg" alt="Black tee on model"></a>
+          <a href="assets/work/onyr-sale-poster.jpg" target="_blank"><img src="assets/work/onyr-sale-poster.jpg" alt="Sale poster"></a>
+          <a href="assets/work/onyr-look-white.jpg" target="_blank"><img src="assets/work/onyr-look-white.jpg" alt="Light look trio"></a>
+          <a href="assets/work/onyr-look-black.jpg" target="_blank"><img src="assets/work/onyr-look-black.jpg" alt="Dark look trio"></a>
+          <a href="assets/work/onyr-alley.jpg" target="_blank"><img src="assets/work/onyr-alley.jpg" alt="Alley campaign frame"></a>
+          <a href="assets/work/onyr-shorts-model.jpg" target="_blank"><img src="assets/work/onyr-shorts-model.jpg" alt="Shorts on model"></a>
+          <a href="assets/work/onyr-sale-poster-qr.jpg" target="_blank"><img src="assets/work/onyr-sale-poster-qr.jpg" alt="Sale poster with QR"></a>
+          <a href="assets/work/onyr-brand-poster.jpg" target="_blank"><img src="assets/work/onyr-brand-poster.jpg" alt="Streetwear brand poster set"></a>
+          <a href="assets/work/onyr-tee-gold-look.jpg" target="_blank"><img src="assets/work/onyr-tee-gold-look.jpg" alt="Drop 001 tee lookbook"></a>
+          <a href="assets/work/onyr-tee-realm001.jpg" target="_blank"><img src="assets/work/onyr-tee-realm001.jpg" alt="Realm 001 look sheet"></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="group-title">Editorial &amp; Illustration</div>
+    <div class="grid">
+      <article class="card">
+        <a class="cover img" href="assets/work/science-book.jpg" target="_blank"><img src="assets/work/science-book.jpg" alt="Science New Lesson book mockup"></a>
+        <div class="card-body"><h3>Science: New Lesson</h3><div class="tags">Book Cover · Illustration · Print Mockup</div><p>Children's science-book cover: full character artwork, hand-lettered bilingual title, cover and spine artwork prepared for print, shown as a two-book mockup.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/science-covers.jpg" target="_blank"><img src="assets/work/science-covers.jpg" alt="Front and back cover artwork"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/lu3ba-book-mockup.jpg" target="_blank"><img src="assets/work/lu3ba-book-mockup.jpg" alt="Lu3ba w Moftah alphabet book mockup"></a>
+        <div class="card-body"><h3>Lu3ba w Moftah — لعبة ومفتاح</h3><div class="tags">Alphabet Book · Interactive App · QR Pages</div><p>Arabic alphabet system for ages 4–6: illustrated book cover, letter screens with mascots, speak-write-play actions and QR audio pronunciation for every letter.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/lu3ba-cover-art.jpg" target="_blank"><img src="assets/work/lu3ba-cover-art.jpg" alt="Cover key art"></a>
+          <a href="assets/work/lu3ba-alef-screen.jpg" target="_blank"><img src="assets/work/lu3ba-alef-screen.jpg" alt="Letter Alef screen"></a>
+          <a href="assets/work/lu3ba-ba-screen.jpg" target="_blank"><img src="assets/work/lu3ba-ba-screen.jpg" alt="Letter Ba screen"></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover img" href="assets/work/learn-fun-way-mockup.jpg" target="_blank"><img src="assets/work/learn-fun-way-mockup.jpg" alt="Learn the Fun Way book mockup"></a>
+        <div class="card-body"><h3>Learn the Fun Way</h3><div class="tags">Book Cover · Layout · Character Illustration</div><p>Language-learning children's book: energetic blue-paint cover, textured lettering, and an interior spread with running characters and learning icons.</p></div>
+        <div class="thumbs">
+          <a href="assets/work/learn-fun-way-spread.jpg" target="_blank"><img src="assets/work/learn-fun-way-spread.jpg" alt="Cover and spread layout"></a>
+          <a href="assets/work/learn-fun-way-fold.jpg" target="_blank"><img src="assets/work/learn-fun-way-fold.jpg" alt="Folded brochure mockup"></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="group-title">Digital Products &amp; Additional Cases — Files On Request</div>
+    <div class="case-list">
+      <div class="case"><b>Q-Branden</b><div class="tags">Tool Design · Prepress</div>Browser tool converting a design to print-ready PDF with page sizes, bleed and image handling.</div>
+      <div class="case"><b>Bahr</b><div class="tags">App · Platform · Channel</div>Fishing app and platform: map, catch log, encyclopedia, community and store; YouTube and TikTok channels.</div>
+      <div class="case"><b>Pepsi Can Mockup</b><div class="tags">Product Mockup · Label Render</div>Photoreal can-label mockup with material and lighting on a backlit brand graphic.</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">Capabilities</div>
+    <h2 class="sec-title">Skills, tools &amp; training</h2>
+    <div class="two-col">
+      <div>
+        <ul class="skill-list">
+          <li><b>Identity &amp; brand books:</b> marks, colour and type systems, usage rules, client asset sets.</li>
+          <li><b>Print &amp; packaging:</b> press-ready artwork, bleed and crop, CMYK, spec sheets, sticker and patch systems, Arabic book layout.</li>
+          <li><b>Digital:</b> websites and app interfaces designed and shipped as working products.</li>
+          <li><b>Garment manufacturing specs:</b> pattern pieces, measurements, materials, seam allowances, stitch and assembly instructions.</li>
+          <li><b>Motion &amp; short-form video:</b> vertical reels and ads, captions, sound and pacing.</li>
+        </ul>
+        <div class="tools">
+          <span class="tool">Photoshop</span><span class="tool">Illustrator</span><span class="tool">After Effects</span><span class="tool">Premiere Pro</span><span class="tool">Figma</span><span class="tool">CapCut</span>
+        </div>
+      </div>
+      <div>
+        <ul class="train">
+          <li><b>Graphic Design</b> — FreelanceUp / DoubleIN Finland / Alpha Z Academy, 2025 · 25 hrs</li>
+          <li><b>Graphic Design Concepts</b> — Intrast / SkillsDynamix, Apr 2026 · 7 hrs</li>
+          <li><b>Adobe Photoshop CC 2020 · Illustrator CC 2020</b> — SkillsDynamix, 2026 · 29 hrs each</li>
+          <li><b>AI Development Scholarship</b> — Ministry of Communications &amp; IT, 2025</li>
+          <li><b>Industrial Diploma</b> — Mohamed Ali School, 2022</li>
+        </ul>
+        <div class="certs">
+          <div class="cert-title">Certifications &amp; badges</div>
+          <a class="cert" href="https://www.credly.com/users/ahmed-saeed-mahmoud-ali" target="_blank">🏅 Cisco — 3 Credly badges<small>Introduction to Cybersecurity · Networking Basics · Networking Devices &amp; Initial Configuration</small></a>
+          <div class="cert"><b>🎨 Graphic Design Concepts — Intrast / SkillsDynamix</b><small>7 hrs · Apr 2026</small><span class="cert-links"><a href="https://space.skillsdynamix.com/files/4111129042026155149369350sA6YgpDTip4ob5OeOn7Vrvuay/show" target="_blank">Verify online ↗</a> · <a href="https://drive.google.com/file/d/14V9OAZxSu02KeSxJknZxmgVIIxh7rHOr/view" target="_blank">PDF on Drive ↗</a></span></div>
+          <a class="cert" href="https://space.skillsdynamix.com/files/4111009072026192713369350l9H9OvnCPDZWDlqu4hqac3l9l/show" target="_blank">🖌 Adobe Photoshop CC 2020 — SkillsDynamix<small>29 hrs · Jun 2026 · Verify online ↗</small></a>
+          <a class="cert" href="https://space.skillsdynamix.com/files/41109260820261237513693507AA6o6IPRBCyOvpEvDt7V6hqJ/show" target="_blank">✒ Adobe Illustrator CC 2020 — SkillsDynamix<small>29 hrs · Aug 2026 · Verify online ↗</small></a>
+          <div class="cert"><b>🧩 FreelanceUp — Graphic Design</b><small>Certificate PDF kept in the shared Drive folder</small><span class="cert-links"><a href="https://drive.google.com/drive/folders/1GY3L6JoRn5VD_5xJoWOBFfFuHVSr1Dae" target="_blank">Open Drive folder ↗</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="sec-label">Contact</div>
+      <h2>Portfolio files and full case studies on request</h2>
+      <p style="color:#4a4438;font-size:15px">Available for brand identity, print and packaging commissions, tech packs and digital product design. Send a brief about the project and I will share the relevant case work.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:qamarartwork@gmail.com">✉ qamarartwork@gmail.com</a>
+      <a href="tel:+201157927329">☏ +20 115 792 7329</a>
+      <a href="https://www.credly.com/users/ahmed-saeed-mahmoud-ali" target="_blank">🏅 Cisco badges — Credly profile</a>
+      <a href="https://drive.google.com/drive/folders/1GY3L6JoRn5VD_5xJoWOBFfFuHVSr1Dae" target="_blank">📄 Certificate PDFs — Google Drive folder</a>
+      <span>📍 Fleming, Alexandria, Egypt</span>
+      <span>🗣 Arabic (native) · English (B1+)</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Qamar Art Work · Alexandria · Egypt</span>
+    <span>Portfolio and files on request</span>
+  </div>
+</footer>
+
+</body>
+</html>
